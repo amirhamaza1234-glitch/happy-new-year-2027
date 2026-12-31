@@ -125,7 +125,7 @@
       if (num === 3) {
         enterCelebrationMode();
       } else if (num === 2) {
-        spawnSparkleBurst(width * 0.5, height * 0.45, 22, '#f8d98b');
+        spawnSparkleBurst(width * 0.5, height * 0.45, 22, '#ff9ec4');
         updateCountdown();
       }
 
@@ -164,11 +164,16 @@
     if (e.key === 'ArrowLeft' && currentPage > 1) goToPage(currentPage - 1);
   });
 
-  // Initialize from URL hash (block direct #2027 access before midnight IST)
+  // Always open on Welcome (Page 1) first!
+  // Before midnight IST, block direct #2027 hash access.
   let initialPage = resolvePageFromHash();
   if (initialPage === 3 && !isUnlocked()) {
-    initialPage = 2;
-    history.replaceState(null, '', pageHashes[2]);
+    initialPage = 1;
+    history.replaceState(null, '', pageHashes[1]);
+  }
+  // If user opens without a hash, always start on Page 1 (Welcome).
+  if (!window.location.hash) {
+    initialPage = 1;
   }
   updateUnlockUI();
   if (initialPage !== 1) {
@@ -446,22 +451,22 @@
   const confetti = [];
 
   const HEART_PALETTES = [
-    { core: '#ffedf6', mid: '#e2a8f7', edge: '#7a45c9' },
-    { core: '#fff2f7', mid: '#f3a4c8', edge: '#b55686' },
-    { core: '#f6f2ff', mid: '#b7c0ff', edge: '#5a63d6' },
-    { core: '#fff9e6', mid: '#f8d58a', edge: '#c68a3e' },
+    { core: '#fff5fa', mid: '#ff9ec9', edge: '#c23a7e' },
+    { core: '#fff0f7', mid: '#ff7eb9', edge: '#a6266b' },
+    { core: '#fff7fc', mid: '#ffc1de', edge: '#d45a98' },
+    { core: '#fff9ec', mid: '#ffd8a8', edge: '#d47c8e' },
   ];
 
   const BALLOON_PALETTES = [
-    { hi: '#fff4d6', mid: '#f6c85f', lo: '#b57b24' },
-    { hi: '#ffeaf2', mid: '#f48fb1', lo: '#ab426c' },
-    { hi: '#f1eaff', mid: '#b388ff', lo: '#5e35b1' },
-    { hi: '#e3f4ff', mid: '#7ac7f8', lo: '#2b73a8' },
-    { hi: '#ffe9dc', mid: '#ffab91', lo: '#bf5a3c' },
+    { hi: '#fff4f9', mid: '#ff85c0', lo: '#b53471' },
+    { hi: '#fff7e8', mid: '#ffd08a', lo: '#c47b35' },
+    { hi: '#ffedf5', mid: '#ffadd2', lo: '#c45184' },
+    { hi: '#ffeef6', mid: '#f759ab', lo: '#9e1068' },
+    { hi: '#fff1eb', mid: '#ff9e9e', lo: '#bf4b64' },
   ];
 
-  const CONFETTI_COLORS = ['#f8d98b', '#f48fb1', '#c9abff', '#7ac7f8', '#ffab91', '#9be7c4', '#ffffff'];
-  const FIREWORK_COLORS = ['#f8d98b', '#c9abff', '#f3b8d0', '#9ad9ff', '#ffffff', '#ffb899', '#9be7c4'];
+  const CONFETTI_COLORS = ['#ff85c0', '#ffc6e3', '#ffe0a3', '#ffffff', '#ff5ca8', '#ffb8d9', '#ffd6b5'];
+  const FIREWORK_COLORS = ['#ff85c0', '#ffc6e3', '#ffe0a3', '#ffffff', '#ff5ca8', '#ffb899', '#ffd1e8'];
 
   function resizeCanvas() {
     width = window.innerWidth;
@@ -486,7 +491,7 @@
         depth: Math.random() * 0.85 + 0.15,
         phase: Math.random() * Math.PI * 2,
         speed: Math.random() * 0.02 + 0.008,
-        tint: Math.random() < 0.22 ? '#f8d98b' : Math.random() < 0.45 ? '#dccbff' : '#ffffff',
+        tint: Math.random() < 0.25 ? '#ffe0a3' : Math.random() < 0.58 ? '#ffc6e3' : '#ffffff',
       });
     }
 
@@ -499,7 +504,7 @@
         vx: (Math.random() - 0.5) * 0.22,
         vy: -(Math.random() * 0.35 + 0.1),
         alpha: Math.random() * 0.45 + 0.18,
-        color: Math.random() < 0.35 ? '#f8d98b' : Math.random() < 0.65 ? '#d9c2ff' : '#f7bfd6',
+        color: Math.random() < 0.3 ? '#ffe0a3' : Math.random() < 0.65 ? '#ffadd2' : '#ff7eb9',
       });
     }
 
