@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d2c" />
+  <title>Happy New Year 2027 — For My Best Friend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="1">
+  <!-- Dynamic multi-layer background sky -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="sky-layer sky-layer-1"></div>
+    <div class="sky-layer sky-layer-2"></div>
+    <div class="sky-layer sky-layer-3"></div>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Interactive 3D-feel canvas (stars, dust, 3D hearts, balloons, confetti, fireworks) -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Minimal floating header -->
+  <header class="hud" role="banner">
+    <nav class="step-nav" aria-label="Story pages">
+      <button type="button" class="step-dot is-active" data-goto="1" aria-label="Page 1: Welcome" aria-current="page">
+        <span class="dot-core"></span>
+        <span class="dot-label">Welcome</span>
+      </button>
+      <span class="step-line" aria-hidden="true"></span>
+      <button type="button" class="step-dot" data-goto="2" aria-label="Page 2: Countdown">
+        <span class="dot-core"></span>
+        <span class="dot-label">Countdown</span>
+      </button>
+      <span class="step-line" aria-hidden="true"></span>
+      <button type="button" class="step-dot is-locked" data-goto="3" aria-label="Page 3: 2027 (unlocks at midnight IST)" aria-disabled="true">
+        <span class="dot-core"></span>
+        <span class="dot-label">2027 <span class="lock-icon" aria-hidden="true">🔒</span></span>
+      </button>
+    </nav>
+
+    <button
+      type="button"
+      id="sound-toggle"
+      class="icon-pill"
+      aria-label="Play gentle background music"
+      aria-pressed="false"
+      title="Toggle soft music box"
+    >
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <span class="sound-label">Sound</span>
+    </button>
+  </header>
+
+  <!-- Main 3-page stage -->
+  <main class="stage">
+    <!-- ==================== PAGE 1: WELCOME ==================== -->
+    <section id="page-1" class="page is-active" data-page="1" aria-labelledby="welcome-title">
+      <div class="page-inner page-1-inner">
+        <div class="floating-orbit" aria-hidden="true">
+          <span class="orb-heart orb-h1">🤍</span>
+          <span class="orb-heart orb-h2">💜</span>
+          <span class="orb-star orb-s1">✦</span>
+          <span class="orb-star orb-s2">✧</span>
+          <span class="orb-star orb-s3">✦</span>
+        </div>
+
+        <div class="card-3d-wrap">
+          <article class="welcome-card tilt-card" data-tilt-max="11">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="card-border-glow" aria-hidden="true"></div>
+
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+
+            <div class="welcome-card-content">
+              <div class="card-eyebrow reveal-item" style="--delay: 0.04s">
+                <span class="sparkle-dot" aria-hidden="true"></span>
+                <span>A New Year Note &middot; 2027</span>
+                <span class="sparkle-dot" aria-hidden="true"></span>
+              </div>
+
+              <div class="heart-seal reveal-item" style="--delay: 0.08s" aria-hidden="true">
+                <div class="seal-ring"></div>
+                <div class="seal-heart">🤍</div>
+              </div>
+
+              <h1 id="welcome-title" class="welcome-title reveal-item" style="--delay: 0.14s">
+                Welcome, My Best Friend! <span class="title-heart">🤍</span>
+              </h1>
+
+              <p class="welcome-subtitle reveal-item" style="--delay: 0.22s">
+                Someone special deserves a special beginning.
+              </p>
+
+              <p class="welcome-lead reveal-item" style="--delay: 0.28s">
+                Before 2027 begins, I wanted to make a quiet little corner of the night sky just for you &mdash; to thank you for every laugh, every late talk, and every moment you made brighter.
+              </p>
+
+              <div class="card-actions reveal-item" style="--delay: 0.34s">
+                <button type="button" class="btn-primary" id="welcome-cta">
+                  <span id="welcome-cta-text">See the Countdown</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="gentle-hint reveal-item" id="welcome-hint" style="--delay: 0.42s">
+          Tilt the card gently &middot; Tap anywhere for stardust
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: REAL-TIME 3D COUNTDOWN (IST) ==================== -->
+    <section id="page-2" class="page" data-page="2" aria-labelledby="countdown-title" hidden>
+      <div class="page-inner page-2-inner">
+        <div class="section-header">
+          <div class="tz-pill">
+            <span class="sparkle-dot" aria-hidden="true"></span>
+            <span>Live Countdown &middot; IST (UTC+05:30)</span>
+          </div>
+          <h2 id="countdown-title" class="section-title">Almost Time for 2027</h2>
+          <p class="section-subtitle">
+            Every second brings us closer to a brand-new chapter together.
+          </p>
+        </div>
+
+        <!-- Four 3D countdown boxes: DAYS : HOURS : MINUTES : SECONDS -->
+        <div class="countdown-3d" id="countdown-3d" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="cd-box tilt-card" data-tilt-max="10">
+            <div class="cd-glare" aria-hidden="true"></div>
+            <div class="cd-depth" aria-hidden="true"></div>
+            <div class="cd-value" id="cd-days">00</div>
+            <div class="cd-label">DAYS</div>
+          </div>
+
+          <span class="cd-sep" aria-hidden="true">:</span>
+
+          <div class="cd-box tilt-card" data-tilt-max="10">
+            <div class="cd-glare" aria-hidden="true"></div>
+            <div class="cd-depth" aria-hidden="true"></div>
+            <div class="cd-value" id="cd-hours">00</div>
+            <div class="cd-label">HOURS</div>
+          </div>
+
+          <span class="cd-sep" aria-hidden="true">:</span>
+
+          <div class="cd-box tilt-card" data-tilt-max="10">
+            <div class="cd-glare" aria-hidden="true"></div>
+            <div class="cd-depth" aria-hidden="true"></div>
+            <div class="cd-value" id="cd-minutes">00</div>
+            <div class="cd-label">MINUTES</div>
+          </div>
+
+          <span class="cd-sep" aria-hidden="true">:</span>
+
+          <div class="cd-box tilt-card" data-tilt-max="10">
+            <div class="cd-glare" aria-hidden="true"></div>
+            <div class="cd-depth" aria-hidden="true"></div>
+            <div class="cd-value" id="cd-seconds">00</div>
+            <div class="cd-label">SECONDS</div>
+          </div>
+        </div>
+
+        <p class="countdown-quote" id="countdown-quote">
+          A new year, new dreams, but the same special friendship. <span class="emoji-raw">🤍</span>
+        </p>
+
+        <article class="countdown-note-card tilt-card" data-tilt-max="6">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-border-glow" aria-hidden="true"></div>
+          <div class="countdown-message">
+            <p>2026 jaisa bhi raha ho, tumhare saath bitaya hua waqt hamesha yaad rahega.😀</p>
+            <p>Saal toh badalte rahenge, lekin mera pasandida dost hamesha tum hi rahogi❤️‍🩹</p>
+            <p>Kyunki kuch rishte roz baat karne se nahi, dil mein unki jagah khaas hote hain.🎀</p>
+            <p class="countdown-thanks">Thank you for being a good friend of mine 😊</p>
+          </div>
+        </article>
+
+        <p class="final-ten-note" id="final-ten-note" aria-live="polite" hidden>
+          Get ready&hellip; the magic begins in seconds! ✨
+        </p>
+
+        <div class="page-nav-bar">
+          <button type="button" class="btn-ghost" data-goto="1">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <p class="gentle-hint">
+          This page will automatically open your 2027 surprise at midnight IST ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: HAPPY NEW YEAR 2027 ==================== -->
+    <section id="page-3" class="page" data-page="3" aria-labelledby="newyear-title" hidden>
+      <div class="page-inner page-3-inner">
+        <!-- Layered golden glowing 3D text displaying "2027" -->
+        <div class="year-stage cinema-item" style="--c-delay: 0s" aria-label="2027">
+          <div class="year-halo" aria-hidden="true"></div>
+          <div class="year-3d" id="year-3d">
+            <span class="year-shadow" aria-hidden="true">2027</span>
+            <span class="year-layer l5" aria-hidden="true">2027</span>
+            <span class="year-layer l4" aria-hidden="true">2027</span>
+            <span class="year-layer l3" aria-hidden="true">2027</span>
+            <span class="year-layer l2" aria-hidden="true">2027</span>
+            <span class="year-layer l1" aria-hidden="true">2027</span>
+            <span class="year-face">2027</span>
+          </div>
+        </div>
+
+        <article class="finale-card tilt-card cinema-item" style="--c-delay: 0.05s" data-tilt-max="6">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-border-glow gold-glow" aria-hidden="true"></div>
+
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <h2 id="newyear-title" class="finale-title">
+            <span class="emoji-raw">🎊</span> Happy New Year 2027 <span class="emoji-raw">🎊</span>
+          </h2>
+
+          <p class="finale-subtitle">
+            To My Favourite Person &amp; Best Friend <span class="emoji-raw">🤍</span>
+          </p>
+
+          <div class="finale-divider" aria-hidden="true">
+            <span></span>
+            <span class="divider-star">✦</span>
+            <span></span>
+          </div>
+
+          <div class="finale-message">
+            <p>Dua hai ki 2027 mein tum  apne sapne poore karo. zindagi mein khoob aage badho 😇</p>
+            <p>Kal hum chahe kitne bhi busy ho jaayein, kitni bhi door chale jaayein, bas jab kabhi purane din yaad aayein, toh dil se keh sakein ki ek achha dost mila tha, aur aaj bhi mere saath hai.🫰</p>
+            <p class="finale-cheer">Happy New Year, my best friend! 🤍💝💐🥳🎊</p>
+          </div>
+
+          <p class="finale-ending">
+            Years may change, but some friendships will always remain special. <span class="emoji-raw">❤️‍🩹</span>
+          </p>
+
+          <footer class="finale-footer">
+            Made with care, just for you. &mdash; Amir
+          </footer>
+        </article>
+
+        <div class="page-nav-bar finale-actions cinema-item" style="--c-delay: 0.1s">
+          <button type="button" class="btn-primary btn-celebrate" id="fireworks-btn">
+            <span>Fireworks Finale</span>
+            <span aria-hidden="true">🎆</span>
+          </button>
+
+          <button type="button" class="btn-ghost" data-goto="1">
+            <span>Replay</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="gentle-hint cinema-item" style="--c-delay: 0.14s">
+          Tap anywhere on the night sky to launch a firework ✨
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
